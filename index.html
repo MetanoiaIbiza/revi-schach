@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>REVI Schach 3D</title>
+<meta name="claude:search" content="3D-Schachspiel für zwei Spieler an einem Gerät, online mit einem Freund per Link oder gegen den Computer (drei Stufen), mit Schachuhr und Zugliste, optimiert für faltbare Handys. Figuren antippen, erlaubte Felder leuchten, Ziel antippen; die Ansicht lässt sich drehen und zoomen. Alle Figuren sind kleine Fuchs-Charaktere in Violett und Orange auf schwarzen Leuchtsockeln. Auch: Chess, Schachbrett, Brettspiel, Hot-Seat.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="REVI Schach">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#15161d">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div id="buehne">
+  <canvas id="brett" tabindex="0" aria-label="Schachbrett in 3D"></canvas>
+  <div id="laden"><div><b>REVI Schach 3D</b>Figuren werden aufgestellt …</div></div>
+  <div id="fehler"><div><b>Die 3D-Ansicht konnte nicht geladen werden.</b><br><span id="fehlertext"></span></div></div>
+  <div id="hud"></div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
