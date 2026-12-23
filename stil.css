@@ -95,6 +95,21 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .figuren img{display:block;width:100%;max-width:84px;height:auto;margin:0 auto 2px}
 #ende .karte{text-align:center}
 #ende .karte::before{content:"";display:block;height:4px;border-radius:4px;background:var(--verlauf);margin:-4px 0 14px}
+/* Filmbalken und Titel (Intro, Siegerfeier) */
+#kino{position:absolute;inset:0;z-index:4;pointer-events:none}
+#kino .balken{position:absolute;left:0;right:0;height:11%;background:#000;transform:scaleY(0);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+#kino .oben{top:0;transform-origin:top}#kino .unten{bottom:0;transform-origin:bottom}
+#kino.an .balken{transform:scaleY(1)}
+#kino .titel{position:absolute;left:0;right:0;bottom:13%;text-align:center;opacity:0;transform:translateY(14px) scale(.98);
+  transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.8,.2,1);text-shadow:0 2px 18px rgba(0,0,0,.6)}
+#kino.titel-an .titel{opacity:1;transform:none}
+#kino.titel-an h1{letter-spacing:.32em;padding-left:.32em}
+#kino.klein h1{font-size:clamp(15px,4.2vw,28px)}
+#kino.kopfueber .titel{rotate:180deg;bottom:auto;top:13%}
+#kino h1{margin:0;font-size:clamp(26px,7.4vw,58px);font-weight:700;letter-spacing:.6em;text-transform:uppercase;padding-left:.6em;
+  transition:letter-spacing 2.6s cubic-bezier(.2,.8,.2,1),padding-left 2.6s cubic-bezier(.2,.8,.2,1);
+  background:var(--verlauf);-webkit-background-clip:text;background-clip:text;color:transparent}
+#kino p{margin:.55em 0 0;font-size:clamp(12px,3vw,17px);letter-spacing:.28em;text-transform:uppercase;color:#fff;opacity:.85;padding-left:.28em}
 #laden,#fehler{position:absolute;inset:0;z-index:8;display:grid;place-items:center;text-align:center;padding:24px;color:var(--leise)}
 #fehler{display:none;color:var(--text)}
 #laden b{display:block;color:var(--text);font-size:20px;margin-bottom:6px}
