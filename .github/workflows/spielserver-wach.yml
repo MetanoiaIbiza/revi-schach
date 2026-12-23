@@ -1,0 +1,44 @@
+name: Spielserver wach halten
+
+# Supabase legt kostenlose Server schlafen, wenn eine Woche lang kaum jemand spielt. Dann geht der Online-Modus nicht mehr.
+# Dieser Ablauf fragt deshalb einmal am Tag ein paar Mal kurz in der Datenbank nach. Er liest nur und ändert nichts.
+#
+# Gut zu wissen: GitHub schaltet solche Zeitpläne ab, wenn sich 60 Tage lang nichts im Projekt geändert hat.
+# Wieder einschalten: Actions -> Spielserver wach halten -> Enable workflow.
+
+on:
+  schedule:
+    - cron: '23 4 * * *'          # täglich um 04:23 UTC (05:23 in Spanien, im Sommer 06:23)
+  workflow_dispatch:              # von Hand: Actions -> Spielserver wach halten -> Run workflow
+  push:
+    paths:
+      - .github/workflows/spielserver-wach.yml
+
+permissions: {}
+
+concurrency:
+  group: spielserver-wach
+
+jobs:
+  nachfragen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Datenbank abfragen
+        env:
+          SERVER: https://tavsogczidzskufhnfwd.supabase.co
+          SCHLUESSEL: sb_publishable_4dz_GhOfOZTeqgqUbBLXgQ_ZWikF5cY     # öffentlicher Schlüssel, steht auch in app.js
+        run: |
+          # Die Antworten werden verworfen: Das Protokoll ist öffentlich, Partien gehen hier niemanden etwas an.
+          gut=0
+          for n in 1 2 3 4 5; do
+            status=$(curl -sS -m 30 -o /dev/null -w '%{http_code}' -H "apikey: $SCHLUESSEL" "$SERVER/rest/v1/partien?select=runde&limit=1" || true)
+            echo "Anfrage $n: Status $status"
+            if [ "$status" = 200 ]; then gut=$((gut + 1)); fi
+            if [ "$n" -lt 5 ]; then sleep 15; fi
+          done
+          echo "$gut von 5 Anfragen beantwortet"
+          if [ "$gut" -eq 0 ]; then
+            echo '::error::Der Spielserver antwortet nicht. Vermutlich schläft er: im Supabase-Dashboard auf "Resume project" klicken.'
+            exit 1
+          fi
